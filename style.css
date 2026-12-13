@@ -435,3 +435,39 @@ main, .foot { position: relative; z-index: 1; }
 }
 .trace li { z-index: 1; }
 .trace::after { z-index: 0; }
+
+/* ---------- Centered hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hero-body { display: contents; }
+.hero .portrait { order: 1; }
+.hero .name     { order: 2; margin-top: clamp(20px, 2.6vw, 28px); }
+.hero .intro    { order: 3; max-width: 40em; margin-inline: auto; }
+.hero .trace    { order: 4; }
+.hero .actions  { order: 5; justify-content: center; }
+
+.portrait {
+  width: clamp(150px, 16vw, 200px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  align-self: center;
+  object-position: center;
+}
+
+@media (min-width: 761px) {
+  .portrait { align-self: center; height: auto; }
+  .hero .trace { width: min(100%, 860px); }
+  .trace li { padding-right: 0; text-align: center; }
+  .trace .pad { margin-inline: auto; }
+  .trace::before, .trace::after { left: 10%; right: 10%; }
+}
+
+@media (max-width: 760px) {
+  .hero .portrait { width: 128px; margin-top: 8px; }
+  .hero .trace { width: max-content; max-width: 100%; margin-inline: auto; text-align: left; }
+}
