@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="spotlight" aria-hidden="true"></div>
   <a class="skip" href="#career">Skip to content</a>
 
   <header class="bar">
@@ -226,6 +227,25 @@
       };
       addEventListener('scroll', update, { passive: true });
       update();
+    })();
+  </script>
+  <script>
+    // Cursor spotlight: only for mouse/trackpad users who allow motion
+    (() => {
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const el = document.querySelector('.spotlight');
+      let frame = 0, x = 0, y = 0;
+      addEventListener('pointermove', e => {
+        x = e.clientX; y = e.clientY;
+        if (!frame) frame = requestAnimationFrame(() => {
+          frame = 0;
+          el.style.setProperty('--mx', x + 'px');
+          el.style.setProperty('--my', y + 'px');
+          el.classList.add('on');
+        });
+      }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => el.classList.remove('on'));
     })();
   </script>
 </body>

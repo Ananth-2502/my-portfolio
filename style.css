@@ -349,3 +349,89 @@ a, button { touch-action: manipulation; }
 @media (min-width: 761px) {
   .portrait { align-self: start; height: auto; aspect-ratio: 4 / 5; object-position: center; }
 }
+
+/* ---------- Light effects ---------- */
+
+/* Ambient light at the top of the page */
+body {
+  background:
+    radial-gradient(900px 520px at 82% -8%, rgba(31, 63, 209, 0.11), transparent 70%),
+    radial-gradient(700px 420px at 8% -12%, rgba(232, 177, 12, 0.10), transparent 70%),
+    var(--paper);
+  background-repeat: no-repeat;
+}
+
+/* Soft light behind the portrait */
+.portrait {
+  box-shadow:
+    0 24px 60px -22px rgba(31, 63, 209, 0.55),
+    0 0 0 6px rgba(255, 255, 255, 0.55);
+}
+
+/* Signal pulse travelling along the hero trace */
+.trace::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--pad) / 2);
+  right: calc(20% - var(--pad));
+  top: calc(var(--pad) / 2 - 6px);
+  height: 12px;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #ffffff 0%, rgba(156, 195, 255, 0.95) 35%, rgba(31, 63, 209, 0) 100%) no-repeat;
+  background-size: 110px 12px;
+  background-position: -110px 0;
+  filter: drop-shadow(0 0 6px rgba(31, 63, 209, 0.8));
+  animation: signal 5s linear 1.6s infinite;
+}
+@keyframes signal {
+  0%   { background-position: -110px 0; }
+  50%  { background-position: calc(100% + 110px) 0; }
+  100% { background-position: calc(100% + 110px) 0; }
+}
+
+/* Pads light up as the signal reaches them (5s cycle, 2.5s travel) */
+.trace .pad { animation: solder 0.3s ease-out both, lit 5s ease-out infinite; }
+.trace li:nth-child(1) .pad { animation-delay: 0.05s, 1.6s; }
+.trace li:nth-child(2) .pad { animation-delay: 0.35s, 2.225s; }
+.trace li:nth-child(3) .pad { animation-delay: 0.65s, 2.85s; }
+.trace li:nth-child(4) .pad { animation-delay: 0.95s, 3.475s; }
+.trace li:nth-child(5) .pad { animation-delay: 1.25s, 4.1s; }
+@keyframes lit {
+  0%   { box-shadow: 0 0 0 0 rgba(232, 177, 12, 0); background: var(--solder); }
+  4%   { box-shadow: 0 0 0 5px rgba(232, 177, 12, 0.35), 0 0 18px 4px rgba(255, 214, 90, 0.9); background: #ffd65a; }
+  18%  { box-shadow: 0 0 0 0 rgba(232, 177, 12, 0); background: var(--solder); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 177, 12, 0); background: var(--solder); }
+}
+
+/* Cursor spotlight (pointer devices only, set up by script) */
+.spotlight {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(31, 63, 209, 0.07), transparent 70%);
+  opacity: 0; transition: opacity 300ms ease;
+}
+.spotlight.on { opacity: 1; }
+main, .foot { position: relative; z-index: 1; }
+
+/* Vertical trace on phones: pulse travels downward */
+@media (max-width: 760px) {
+  .trace::after {
+    left: calc(6.5px + 1.5px - 6px); right: auto; top: 6px; bottom: 6px;
+    width: 12px; height: auto;
+    background-size: 12px 90px;
+    background-position: 0 -90px;
+    animation-name: signal-down;
+  }
+}
+@keyframes signal-down {
+  0%   { background-position: 0 -90px; }
+  50%  { background-position: 0 calc(100% + 90px); }
+  100% { background-position: 0 calc(100% + 90px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace::after { display: none; }
+  .trace .pad { animation: none; }
+  .spotlight { display: none; }
+}
+.trace li { z-index: 1; }
+.trace::after { z-index: 0; }
