@@ -14,14 +14,14 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <a class="skip" href="#work">Skip to work</a>
+  <a class="skip" href="#career">Skip to content</a>
 
   <header class="bar">
     <div class="wrap bar-inner">
       <a href="#top" class="bar-name">Anantharaj Shanmugam</a>
       <nav aria-label="Sections">
-        <a href="#work">Work</a>
         <a href="#career">Career</a>
+        <a href="#work">Work</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -30,10 +30,13 @@
   <main id="top">
     <section class="hero wrap">
       <h1 class="name">Anantharaj<br />Shanmugam</h1>
-      <p class="intro">
-        Technical Analyst at Ideas2IT in Chennai. For 8 years I've taken what a business needs,
-        turned it into a technical design, and built it in React, Node.js and AWS.
-      </p>
+      <div class="hero-body">
+        <p class="intro">
+          Technical Analyst at Ideas2IT in Chennai. For 8 years I've taken what a business needs,
+          turned it into a technical design, and built it in React, Node.js and AWS.
+        </p>
+        <img class="portrait" src="me.jpg" width="413" height="531" alt="Portrait of Anantharaj Shanmugam" />
+      </div>
 
       <ol class="trace" aria-label="How I work">
         <li><span class="pad" aria-hidden="true"></span><span class="step">Business need</span></li>
@@ -47,6 +50,52 @@
         <a class="button" href="mailto:anantharaj2502@gmail.com">Email me</a>
         <a class="link" href="https://www.linkedin.com/in/anantharaj-shanmugam-903143104" target="_blank" rel="noopener">View LinkedIn profile</a>
       </div>
+    </section>
+
+    <section id="career" class="block wrap">
+      <h2>Career</h2>
+      <div class="career">
+        <div>
+          <h3 class="company">Ideas2IT Technologies</h3>
+          <p class="section-note">Chennai, since August 2018. Before that, an engineering degree in Erode.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <span class="pad" aria-hidden="true"></span>
+            <p class="when">Sep 2024 to now</p>
+            <h4>Technical Analyst</h4>
+            <p>I turn business requirements into technical designs and work with clients and teams to deliver them. Hybrid.</p>
+          </li>
+          <li>
+            <span class="pad" aria-hidden="true"></span>
+            <p class="when">Aug 2021 to Aug 2024</p>
+            <h4>Senior Software Engineer, Fullstack</h4>
+          </li>
+          <li>
+            <span class="pad" aria-hidden="true"></span>
+            <p class="when">Aug 2018 to Jul 2021</p>
+            <h4>Software Engineer, Fullstack</h4>
+          </li>
+          <li>
+            <span class="pad" aria-hidden="true"></span>
+            <p class="when">2013 to 2017</p>
+            <h4>B.E., Electronics and Communication Engineering</h4>
+            <p>Institute of Road and Transport Technology, Erode</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="toolkit" class="block wrap">
+      <h2>Toolkit</h2>
+      <dl class="toolkit">
+        <div><dt>Frontend</dt><dd>React, JavaScript (ES6+), TypeScript, HTML5, CSS3, Context API, custom hooks, Vue.js, responsive design</dd></div>
+        <div><dt>Backend</dt><dd>Node.js, Express.js, Python, REST APIs</dd></div>
+        <div><dt>Cloud and DevOps</dt><dd>AWS Lambda, API Gateway, EC2, S3, RDS, CloudWatch, QuickSight, Terraform, Docker, CI/CD</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL, SQL Server, Redis</dd></div>
+        <div><dt>AI</dt><dd>Model Context Protocol (MCP), LLM integration with OpenAI</dd></div>
+        <div><dt>Ways of working</dt><dd>Git, Jira, Agile and Scrum</dd></div>
+      </dl>
     </section>
 
     <section id="work" class="block wrap">
@@ -139,52 +188,6 @@
           <p class="stack">Built with React and Node.js</p>
         </div>
       </article>
-    </section>
-
-    <section id="career" class="block wrap">
-      <h2>Career</h2>
-      <div class="career">
-        <div>
-          <h3 class="company">Ideas2IT Technologies</h3>
-          <p class="section-note">Chennai, since August 2018. Before that, an engineering degree in Erode.</p>
-        </div>
-        <ol class="timeline">
-          <li>
-            <span class="pad" aria-hidden="true"></span>
-            <p class="when">Sep 2024 to now</p>
-            <h4>Technical Analyst</h4>
-            <p>I turn business requirements into technical designs and work with clients and teams to deliver them. Hybrid.</p>
-          </li>
-          <li>
-            <span class="pad" aria-hidden="true"></span>
-            <p class="when">Aug 2021 to Aug 2024</p>
-            <h4>Senior Software Engineer, Fullstack</h4>
-          </li>
-          <li>
-            <span class="pad" aria-hidden="true"></span>
-            <p class="when">Aug 2018 to Jul 2021</p>
-            <h4>Software Engineer, Fullstack</h4>
-          </li>
-          <li>
-            <span class="pad" aria-hidden="true"></span>
-            <p class="when">2013 to 2017</p>
-            <h4>B.E., Electronics and Communication Engineering</h4>
-            <p>Institute of Road and Transport Technology, Erode</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="toolkit" class="block wrap">
-      <h2>Toolkit</h2>
-      <dl class="toolkit">
-        <div><dt>Frontend</dt><dd>React, JavaScript (ES6+), TypeScript, HTML5, CSS3, Context API, custom hooks, Vue.js, responsive design</dd></div>
-        <div><dt>Backend</dt><dd>Node.js, Express.js, Python, REST APIs</dd></div>
-        <div><dt>Cloud and DevOps</dt><dd>AWS Lambda, API Gateway, EC2, S3, RDS, CloudWatch, QuickSight, Terraform, Docker, CI/CD</dd></div>
-        <div><dt>Databases</dt><dd>PostgreSQL, SQL Server, Redis</dd></div>
-        <div><dt>AI</dt><dd>Model Context Protocol (MCP), LLM integration with OpenAI</dd></div>
-        <div><dt>Ways of working</dt><dd>Git, Jira, Agile and Scrum</dd></div>
-      </dl>
     </section>
 
     <section id="contact" class="block wrap contact">
