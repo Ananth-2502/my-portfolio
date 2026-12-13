@@ -12,13 +12,12 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 
 ## Deploy to GitHub Pages
 
-1. Create a new public repo on GitHub named **`Ananth-2502.github.io`**
-   (this gives the URL `https://Ananth-2502.github.io`).
-2. Push this folder:
+Repo: https://github.com/Ananth-2502/my-portfolio
+
+1. Push to `main`:
    ```sh
-   git remote add origin https://github.com/Ananth-2502/Ananth-2502.github.io.git
    git push -u origin main
    ```
-3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**,
-   branch `main`, folder `/ (root)`. The site goes live in a minute or two.
-
+2. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**,
+   branch `main`, folder `/ (root)`.
+3. The site is served at https://ananth-2502.github.io/my-portfolio/ a minute or two later.
