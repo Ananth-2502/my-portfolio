@@ -343,3 +343,9 @@ a, button { touch-action: manipulation; }
   .portrait { align-self: stretch; height: 100%; aspect-ratio: auto; object-position: center top; }
 }
 .intro p + p { margin-top: 0.75em; }
+
+/* Keep the full portrait (shoulders visible): natural 4:5, no stretching */
+.hero { grid-template-columns: minmax(0, 1fr) clamp(180px, 20vw, 260px); column-gap: clamp(32px, 4.5vw, 64px); }
+@media (min-width: 761px) {
+  .portrait { align-self: start; height: auto; aspect-ratio: 4 / 5; object-position: center; }
+}
