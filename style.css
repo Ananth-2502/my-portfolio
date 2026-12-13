@@ -436,5 +436,9 @@ main, .foot { position: relative; z-index: 1; }
 .trace li { z-index: 1; }
 .trace::after { z-index: 0; }
 
-/* Overview text centered within its column (photo stays on the right) */
-.hero .intro { text-align: center; }
+/* Overview text justified within its column (photo stays on the right) */
+.hero .intro { text-align: justify; }
+@media (max-width: 760px) {
+  .hero .intro { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+}
+.nobr { white-space: nowrap; hyphens: manual; -webkit-hyphens: manual; }
