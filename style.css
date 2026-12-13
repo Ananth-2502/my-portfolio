@@ -329,3 +329,16 @@ a, button { touch-action: manipulation; }
   .button, .link, .email, .bar nav a, .bar nav a::after { transition: none; }
   .button:active { transform: none; }
 }
+
+/* Portrait aligned with name + overview */
+.hero .name { grid-column: 1; grid-row: 1; }
+.hero .intro { grid-column: 1; grid-row: 2; }
+.hero .trace { grid-column: 1 / -1; grid-row: 3; }
+.hero .actions { grid-column: 1 / -1; grid-row: 4; }
+.portrait { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; align-self: start; }
+@media (max-width: 760px) {
+  .portrait { margin-top: 16px; }
+}
+@media (min-width: 761px) {
+  .portrait { align-self: stretch; height: 100%; aspect-ratio: auto; object-position: center top; }
+}
