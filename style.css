@@ -342,3 +342,4 @@ a, button { touch-action: manipulation; }
 @media (min-width: 761px) {
   .portrait { align-self: stretch; height: 100%; aspect-ratio: auto; object-position: center top; }
 }
+.intro p + p { margin-top: 0.75em; }
