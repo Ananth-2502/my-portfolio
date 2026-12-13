@@ -278,7 +278,7 @@ a { color: inherit; }
   margin-top: clamp(16px, 2vw, 22px);
   width: 100%;
   height: auto;
-  aspect-ratio: 413 / 531;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   border: 3px solid var(--ink);
   border-radius: 4px;
