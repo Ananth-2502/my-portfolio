@@ -290,3 +290,42 @@ a { color: inherit; }
   .hero-body { display: flex; flex-direction: column; }
   .portrait { order: -1; width: 110px; margin-top: 16px; }
 }
+
+/* UX pass (ui-ux-pro-max audit) */
+:root { --ease-out: cubic-bezier(.2, .7, .3, 1); --dur: 180ms; }
+
+/* touch-action: remove tap delay */
+a, button { touch-action: manipulation; }
+
+/* Touch targets: nav links and standalone links reach 44px tall */
+.bar nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px;
+  position: relative; transition: color var(--dur) var(--ease-out);
+}
+/* nav-state-active: underline the section in view */
+.bar nav a::after {
+  content: ""; position: absolute; left: 4px; right: 4px; bottom: 9px; height: 2px;
+  background: var(--signal); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur) var(--ease-out);
+}
+.bar nav a[aria-current="location"] { color: var(--ink); font-weight: 600; }
+.bar nav a[aria-current="location"]::after { transform: scaleX(1); }
+
+.actions .link { display: inline-flex; align-items: center; min-height: 44px; }
+.button { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* State transitions and press feedback */
+.button { transition: background-color var(--dur) var(--ease-out), transform 120ms var(--ease-out); }
+.button:active { transform: scale(0.97); }
+.link, .email { transition: text-decoration-color var(--dur) var(--ease-out), text-decoration-thickness var(--dur) var(--ease-out); }
+
+/* Readable body size on phones */
+@media (max-width: 760px) {
+  body { font-size: 1rem; }
+  .bar nav { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .link, .email, .bar nav a, .bar nav a::after { transition: none; }
+  .button:active { transform: none; }
+}

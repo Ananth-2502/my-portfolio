@@ -35,7 +35,7 @@
           Technical Analyst at Ideas2IT in Chennai. For 8 years I've taken what a business needs,
           turned it into a technical design, and built it in React, Node.js and AWS.
         </p>
-        <img class="portrait" src="me.jpg" width="413" height="531" alt="Portrait of Anantharaj Shanmugam" />
+        <img class="portrait" src="me.jpg" width="413" height="531" alt="Portrait of Anantharaj Shanmugam" decoding="async" fetchpriority="high" />
       </div>
 
       <ol class="trace" aria-label="How I work">
@@ -200,5 +200,23 @@
   <footer class="wrap foot">
     <p>Anantharaj Shanmugam, Chennai</p>
   </footer>
+  <script>
+    // Mark the nav link for the section currently in view
+    (() => {
+      const links = [...document.querySelectorAll('.bar nav a')];
+      const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+      const sections = [...document.querySelectorAll('main section[id]')];
+      const set = id => links.forEach(a => a === byId.get(id)
+        ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+      const update = () => {
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) return set('contact');
+        let current = null;
+        for (const s of sections) if (s.getBoundingClientRect().top <= innerHeight * 0.45) current = s.id;
+        set(current);
+      };
+      addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+  </script>
 </body>
 </html>
