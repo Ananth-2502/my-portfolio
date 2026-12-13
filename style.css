@@ -435,3 +435,6 @@ main, .foot { position: relative; z-index: 1; }
 }
 .trace li { z-index: 1; }
 .trace::after { z-index: 0; }
+
+/* Overview text centered within its column (photo stays on the right) */
+.hero .intro { text-align: center; }
