@@ -118,6 +118,24 @@ import * as THREE from 'three';
   patch([0.46, 0.4], [0.32, -0.08], [0.1, 0.24], M.collar, 0.03);
   for (const y of [-0.45, -0.85]) add(body, new THREE.SphereGeometry(0.035, 12, 8), M.button, [0, y, surfaceZ(0, y) + 0.04]);
 
+  // Right arm (viewer's left): hidden inside the torso at rest, raised to wave on hover
+  const shoulder = new THREE.Group();
+  shoulder.position.set(-1.2, 0.02, 0.08);
+  body.add(shoulder);
+  const UPPER = 1.05, FORE = 0.95;
+  add(shoulder, new THREE.CapsuleGeometry(0.25, UPPER - 0.25, 6, 16), M.blazer, [0, -UPPER / 2, 0]);
+  const elbow = new THREE.Group();
+  elbow.position.set(0, -UPPER, 0);
+  shoulder.add(elbow);
+  add(elbow, new THREE.CapsuleGeometry(0.21, FORE - 0.3, 6, 16), M.blazer, [0, -FORE / 2, 0]);
+  add(elbow, new THREE.CylinderGeometry(0.18, 0.18, 0.1, 18), M.shirt, [0, -FORE + 0.06, 0]);
+  const hand = new THREE.Group();
+  hand.position.set(0, -FORE - 0.14, 0);
+  hand.scale.setScalar(1.3);
+  elbow.add(hand);
+  add(hand, new THREE.SphereGeometry(0.2, 20, 16), M.skin, [0, -0.06, 0], [0.95, 1.2, 0.55]);
+  capsuleBetween(hand, [0.12, 0.02, 0.04], [0.24, -0.12, 0.06], 0.06, M.skin); // thumb
+
   // Neck
   add(body, new THREE.CylinderGeometry(0.34, 0.38, 0.9, 24), M.skin, [0, 0.72, 0.02]);
 
@@ -182,6 +200,31 @@ import * as THREE from 'three';
 
   // ---------- Animation ----------
   const pointer = { x: 0, y: 0, active: false };
+  // Wave: hover on mouse/trackpad, tap on touch screens
+  let waveTarget = 0, wave = 0, tapTimer = 0;
+  frame.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setWave(1); });
+  frame.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setWave(0); });
+  frame.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') return;
+    setWave(1);
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => setWave(0), 2600);
+  });
+  function setWave(v) {
+    waveTarget = v;
+    if (reduced) {           // no animation: show the raised hand as a still pose
+      wave = v; armPose(0); renderer.render(scene, camera);
+    }
+  }
+  function armPose(t) {
+    const k = wave * wave * (3 - 2 * wave);            // smoothstep
+    shoulder.visible = k > 0.02;                        // tucked away at rest
+    shoulder.rotation.z = -0.06 - k * 2.55;              // swing up and out
+    shoulder.rotation.x = -k * 0.25;                    // bring it a little toward the camera
+    elbow.rotation.z = -k * (0.62 + Math.sin(t * 9) * 0.34); // forearm waves at the elbow
+    hand.rotation.z = -k * Math.sin(t * 9 + 0.6) * 0.25;
+    avatar.position.x = k * 0.42;                       // keep the hand inside the frame
+  }
   const look = { x: 0, y: 0 };
   if (finePointer && !reduced) {
     addEventListener('pointermove', e => {
@@ -204,6 +247,8 @@ import * as THREE from 'three';
     neck.rotation.z = -look.x * 0.05;
     body.rotation.y = look.x * 0.14;
     avatar.position.y = Math.sin(t * 1.6) * 0.015;
+    wave += (waveTarget - wave) * Math.min(1, dt * 6);
+    armPose(t);
     // Blink every few seconds
     if (t > nextBlink && blinkT < 0) blinkT = 0;
     if (blinkT >= 0) {
