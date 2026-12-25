@@ -576,3 +576,59 @@ main, .foot { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .keys li, #work .project, .avatar, .portrait-photo { transition: none; }
 }
+
+/* ---------- Hero steps: solder pads become 3D cubes that hop as the signal arrives ---------- */
+.trace { --pad: 22px; }
+.trace::before { height: 4px; top: calc(var(--pad) / 2 - 2px); box-shadow: 0 3px 0 #142a8c; }
+.trace::after { top: calc(var(--pad) / 2 - 6px); }
+.trace .pad {
+  width: var(--pad); height: var(--pad);
+  background: none; border: 0; border-radius: 0;
+  perspective: 400px;
+  animation: solder 0.3s ease-out both, glow 5s ease-out infinite;
+}
+.cube {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(-38deg);
+  animation: hop 5s ease-in-out infinite;
+}
+.cube i {
+  position: absolute; inset: 0;
+  background: var(--solder);
+  border: 2px solid var(--ink);
+}
+.cube i:nth-child(1) { transform: translateZ(calc(var(--pad) / 2)); }
+.cube i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--pad) / 2)); }
+.cube i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--pad) / 2)); background: #b98b05; }
+.cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--pad) / 2)); background: #b98b05; }
+.cube i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--pad) / 2)); background: #ffd65a; }
+.cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--pad) / 2)); background: #8a6804; }
+.trace li:last-child .cube i { background: var(--signal); }
+.trace li:last-child .cube i:nth-child(3), .trace li:last-child .cube i:nth-child(4) { background: #142a8c; }
+.trace li:last-child .cube i:nth-child(5) { background: #6d86f0; }
+
+/* Same timing as the travelling pulse: each cube hops and spins a full turn as the signal reaches it */
+.trace li:nth-child(1) .cube { animation-delay: 1.6s; }
+.trace li:nth-child(2) .cube { animation-delay: 2.225s; }
+.trace li:nth-child(3) .cube { animation-delay: 2.85s; }
+.trace li:nth-child(4) .cube { animation-delay: 3.475s; }
+.trace li:nth-child(5) .cube { animation-delay: 4.1s; }
+@keyframes hop {
+  0%   { transform: translateY(0) rotateX(-24deg) rotateY(-38deg); }
+  5%   { transform: translateY(-12px) rotateX(-24deg) rotateY(142deg); }
+  10%  { transform: translateY(0) rotateX(-24deg) rotateY(322deg); }
+  100% { transform: translateY(0) rotateX(-24deg) rotateY(322deg); }
+}
+@keyframes glow {
+  0%, 14%, 100% { filter: none; }
+  4% { filter: drop-shadow(0 0 6px rgba(255, 214, 90, 0.95)) drop-shadow(0 0 14px rgba(232, 177, 12, 0.6)); }
+}
+@media (max-width: 760px) {
+  .trace::before { left: 6px; top: 8px; bottom: 8px; width: 4px; height: auto; box-shadow: 3px 0 0 #142a8c; }
+  .trace { --pad: 18px; gap: 18px; }
+  .trace .pad { left: -37px; margin-top: -9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube, .trace .pad { animation: none; }
+}
