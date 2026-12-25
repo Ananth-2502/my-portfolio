@@ -13,11 +13,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
-  <script type="module" src="scene.js"></script>
+  <script type="module" src="avatar.js"></script>
 </head>
 <body>
-  <canvas class="board" aria-hidden="true"></canvas>
-  <div class="wash" aria-hidden="true"></div>
   <div class="spotlight" aria-hidden="true"></div>
   <a class="skip" href="#career">Skip to content</a>
 
@@ -50,7 +48,10 @@
             infrastructure provisioned with Terraform.
           </p>
         </div>
-        <img class="portrait" src="me.jpg" width="800" height="1000" alt="Portrait of Anantharaj Shanmugam" decoding="async" fetchpriority="high" />
+        <div class="portrait" role="img" aria-label="Portrait of Anantharaj Shanmugam">
+          <img class="portrait-photo" src="me.jpg" width="800" height="1000" alt="" decoding="async" fetchpriority="high" />
+          <canvas class="avatar" aria-hidden="true"></canvas>
+        </div>
       </div>
 
       <ol class="trace" aria-label="How I work">
@@ -74,25 +75,21 @@
           <h3 class="company">Ideas2IT Technologies</h3>
           <p class="section-note">Chennai, since August 2018. Before that, an engineering degree in Erode.</p>
         </div>
-        <ol class="timeline">
-          <li>
-            <span class="pad" aria-hidden="true"></span>
+        <ol class="stairs">
+          <li class="stair" style="--i: 3">
             <p class="when">Sep 2024 to now</p>
             <h4>Technical Analyst</h4>
             <p>I turn business requirements into technical designs and work with clients and teams to deliver them. Hybrid.</p>
           </li>
-          <li>
-            <span class="pad" aria-hidden="true"></span>
+          <li class="stair" style="--i: 2">
             <p class="when">Aug 2021 to Aug 2024</p>
             <h4>Senior Software Engineer, Fullstack</h4>
           </li>
-          <li>
-            <span class="pad" aria-hidden="true"></span>
+          <li class="stair" style="--i: 1">
             <p class="when">Aug 2018 to Jul 2021</p>
             <h4>Software Engineer, Fullstack</h4>
           </li>
-          <li>
-            <span class="pad" aria-hidden="true"></span>
+          <li class="stair" style="--i: 0">
             <p class="when">2013 to 2017</p>
             <h4>B.E., Electronics and Communication Engineering</h4>
             <p>Institute of Road and Transport Technology, Erode</p>
@@ -104,12 +101,12 @@
     <section id="toolkit" class="block wrap">
       <h2>Toolkit</h2>
       <dl class="toolkit">
-        <div><dt>Frontend</dt><dd>React, JavaScript (ES6+), TypeScript, Redux, HTML5, CSS3, Context API, custom hooks, Vue.js, responsive design</dd></div>
-        <div><dt>Backend</dt><dd>Node.js, Express.js, Python, REST APIs</dd></div>
-        <div><dt>Cloud and DevOps</dt><dd>AWS Lambda, API Gateway, EC2, S3, RDS, CloudWatch, QuickSight, Terraform, Docker, CI/CD</dd></div>
-        <div><dt>Databases</dt><dd>PostgreSQL, MongoDB, DynamoDB, Redis</dd></div>
-        <div><dt>AI</dt><dd>Model Context Protocol (MCP), LLM integration</dd></div>
-        <div><dt>Ways of working</dt><dd>Git, Jira, Agile and Scrum</dd></div>
+        <div><dt>Frontend</dt><dd><ul class="keys"><li>React</li><li>JavaScript (ES6+)</li><li>TypeScript</li><li>Redux</li><li>HTML5</li><li>CSS3</li><li>Context API</li><li>Custom hooks</li><li>Vue.js</li><li>Responsive design</li></ul></dd></div>
+        <div><dt>Backend</dt><dd><ul class="keys"><li>Node.js</li><li>Express.js</li><li>Python</li><li>REST APIs</li></ul></dd></div>
+        <div><dt>Cloud and DevOps</dt><dd><ul class="keys"><li>AWS Lambda</li><li>API Gateway</li><li>EC2</li><li>S3</li><li>RDS</li><li>CloudWatch</li><li>QuickSight</li><li>Terraform</li><li>Docker</li><li>CI/CD</li></ul></dd></div>
+        <div><dt>Databases</dt><dd><ul class="keys"><li>PostgreSQL</li><li>MongoDB</li><li>DynamoDB</li><li>Redis</li></ul></dd></div>
+        <div><dt>AI</dt><dd><ul class="keys"><li>Model Context Protocol (MCP)</li><li>LLM integration</li></ul></dd></div>
+        <div><dt>Ways of working</dt><dd><ul class="keys"><li>Git</li><li>Jira</li><li>Agile and Scrum</li></ul></dd></div>
       </dl>
     </section>
 
@@ -231,6 +228,32 @@
       };
       addEventListener('scroll', update, { passive: true });
       update();
+    })();
+  </script>
+  <script>
+    // Work cards tilt toward the pointer (mouse and trackpad only)
+    (() => {
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('#work .project').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
+          card.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+          card.style.setProperty('--sx', (8 - x * 10).toFixed(1) + 'px');
+          card.style.setProperty('--sy', (10 - y * 10).toFixed(1) + 'px');
+          card.classList.add('tilting');
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.removeProperty('--ry');
+          card.style.removeProperty('--rx');
+          card.style.removeProperty('--sx');
+          card.style.removeProperty('--sy');
+          card.classList.remove('tilting');
+        });
+      });
     })();
   </script>
   <script>
