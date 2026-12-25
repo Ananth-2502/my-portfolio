@@ -1,11 +1,12 @@
-// Hero scene: a circuit board in perspective with signal pulses travelling its traces.
+// Page backdrop: a long circuit board in perspective. Scrolling the page travels across it,
+// and signal pulses run along its traces.
 // Progressive enhancement: if WebGL or the module fails, the page is unchanged.
 import * as THREE from 'three';
 
 (() => {
-  const stage = document.querySelector('.hero-stage');
-  const canvas = stage && stage.querySelector('.board');
+  const canvas = document.querySelector('.board');
   if (!canvas) return;
+  const root = document.documentElement;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -55,9 +56,9 @@ import * as THREE from 'three';
   const randInt = (a, b) => a + Math.floor(rand() * (b - a + 1));
 
   const S = 0.5;                 // grid step in world units
-  const GW = 96, GH = 56;        // grid size in cells
+  const GW = 110, GH = 240;      // grid size in cells: long in depth so the page can travel
   const occ = new Uint8Array(GW * 2 * GH * 2); // half-cell occupancy
-  const ox = -GW * S / 2, oz = -GH * S / 2;
+  const ox = -GW * S / 2, oz = 25 - GH * S; // board runs from z=+25 back to z=-95
   const toWorld = (gx, gz) => new THREE.Vector3(ox + gx * S, 0, oz + gz * S);
   const hidx = (hx, hz) => hz * GW * 2 + hx;
   const inBounds = (gx, gz) => gx > 1 && gz > 1 && gx < GW - 2 && gz < GH - 2;
@@ -66,7 +67,7 @@ import * as THREE from 'three';
 
   // Chips
   const chips = [];
-  for (let tries = 0; tries < 400 && chips.length < 11; tries++) {
+  for (let tries = 0; tries < 3000 && chips.length < 46; tries++) {
     const w = randInt(4, 9), d = randInt(4, 8);
     const gx = randInt(4, GW - w - 4), gz = randInt(4, GH - d - 4);
     let ok = true;
@@ -127,7 +128,7 @@ import * as THREE from 'three';
     }
   }
   // Free-standing traces between vias fill the rest of the board
-  for (let i = 0; i < 260; i++) {
+  for (let i = 0; i < 1100; i++) {
     const gx = randInt(2, GW - 3), gz = randInt(2, GH - 3);
     if (!free(gx * 2, gz * 2)) continue;
     mark(gx * 2, gz * 2);
@@ -229,7 +230,7 @@ import * as THREE from 'three';
   })();
 
   const active = traces.filter(t => t.active && t.total > 2.5);
-  const PULSES = Math.min(active.length, small.matches ? 10 : 22);
+  const PULSES = Math.min(active.length, small.matches ? 14 : 30);
   const TRAIL = 6;
   const pulses = [];
   for (let i = 0; i < PULSES; i++) {
@@ -254,8 +255,18 @@ import * as THREE from 'three';
     const span = t.lengths[i] - t.lengths[i - 1] || 1;
     return out.lerpVectors(a, b, (d - t.lengths[i - 1]) / span).setY(0.09);
   };
+  // Pick traces in the stretch of board currently in view, so pulses aren't wasted off screen
+  const nearView = () => {
+    const zNear = 14 - board.position.z, zFar = -34 - board.position.z;
+    for (let n = 0; n < 12; n++) {
+      const t = active[Math.floor(rand() * active.length)];
+      const z = t.world[0].z;
+      if (z < zNear && z > zFar) return t;
+    }
+    return active[Math.floor(rand() * active.length)];
+  };
   const launch = (p, initial) => {
-    p.trace = active[Math.floor(rand() * active.length)];
+    p.trace = nearView();
     p.speed = 2.6 + rand() * 2.4;
     p.d = initial ? rand() * p.trace.total : 0;
     p.wait = initial ? 0 : rand() * 1.8;
@@ -296,7 +307,8 @@ import * as THREE from 'three';
   // ---------- Camera, framing, input ----------
   const view = { x: 0, y: 0 };      // smoothed pointer
   const target = { x: 0, y: 0 };
-  let scrollF = 0;
+  let heroF = 0, pageF = 0;   // scroll through the hero, and through the whole page
+  const TRAVEL = 58;           // world units travelled from top to bottom of the page
   let intro = reduced ? 1 : 0;
 
   function frame() {
@@ -306,13 +318,15 @@ import * as THREE from 'three';
       : { pos: new THREE.Vector3(-2, 18, 21), look: new THREE.Vector3(-7.5, 0, -1.5) };
     const e = 1 - Math.pow(1 - intro, 3);              // ease-out intro
     const rise = (1 - e) * 7;
+    const lookX = base.look.x + (mobile ? 0 : heroF * 4.5);   // recentre once past the hero
     camera.position.set(
-      base.pos.x + view.x * 1.8,
-      base.pos.y + rise - view.y * 0.9 - scrollF * 2.5,
-      base.pos.z - rise * 0.6 - scrollF * 3
+      base.pos.x + view.x * 1.8 + (mobile ? 0 : heroF * 3),
+      base.pos.y + rise - view.y * 0.9 - heroF * 2,
+      base.pos.z - rise * 0.6
     );
-    camera.lookAt(base.look.x + view.x * 0.6, 0, base.look.z - scrollF * 2);
+    camera.lookAt(lookX + view.x * 0.6, 0, base.look.z);
     board.rotation.y = -0.32 + (1 - e) * 0.25;
+    board.position.z = pageF * TRAVEL;
   }
 
   if (finePointer && !reduced) {
@@ -321,14 +335,19 @@ import * as THREE from 'three';
       target.y = ev.clientY / innerHeight * 2 - 1;
     }, { passive: true });
   }
-  if (!reduced) {
-    addEventListener('scroll', () => {
-      scrollF = Math.min(1, Math.max(0, scrollY / Math.max(1, stage.offsetHeight)));
-    }, { passive: true });
+  const hero = document.querySelector('.hero');
+  function onScroll() {
+    const heroH = hero ? hero.offsetTop + hero.offsetHeight : innerHeight;
+    heroF = Math.min(1, Math.max(0, scrollY / heroH));
+    root.style.setProperty('--depth', heroF.toFixed(3)); // drives the readability wash in CSS
+    if (reduced) { heroF = 0; return; }                  // still board: no travel
+    pageF = Math.min(1, Math.max(0, scrollY / Math.max(1, root.scrollHeight - innerHeight)));
   }
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   function resize() {
-    const w = stage.clientWidth, h = stage.clientHeight;
+    const w = innerWidth, h = innerHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -338,8 +357,8 @@ import * as THREE from 'three';
   }
   function render() { frame(); renderer.render(scene, camera); }
 
-  // ---------- Loop: runs only while the hero is on screen ----------
-  let running = false, last = 0, visible = true;
+  // ---------- Loop: pauses while the tab is hidden ----------
+  let running = false, last = 0;
   function tick(now) {
     if (!running) return;
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
@@ -357,10 +376,8 @@ import * as THREE from 'three';
     if (!on) running = false;
   }
 
-  new ResizeObserver(resize).observe(stage);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; setRunning(visible && !document.hidden); })
-    .observe(stage);
-  document.addEventListener('visibilitychange', () => setRunning(visible && !document.hidden));
+  addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => setRunning(!document.hidden));
 
   resize();
   if (reduced) stepPulses(0); // a still frame with pulses in place

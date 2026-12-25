@@ -443,32 +443,37 @@ main, .foot { position: relative; z-index: 1; }
 }
 .nobr { white-space: nowrap; hyphens: manual; -webkit-hyphens: manual; }
 
-/* ---------- 3D circuit board behind the hero (scene.js) ---------- */
-.hero-stage { position: relative; isolation: isolate; }
+/* ---------- 3D circuit board behind the whole page (scene.js) ---------- */
 .board {
-  position: absolute; left: 0; top: 0;
-  width: 100%; height: calc(100% + 40px);
-  z-index: -1;
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
   pointer-events: none;
   opacity: 0;
   transition: opacity 1.4s ease;
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
-          mask-image: linear-gradient(to bottom, #000 72%, transparent);
 }
 .board.ready { opacity: 1; }
-/* Paper wash keeps the intro text readable over the board */
-.hero-stage::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+/* Readability wash: light over the hero's left column, then an even veil once past the hero */
+.wash {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(90deg,
     color-mix(in srgb, var(--paper) 88%, transparent) 0%,
     color-mix(in srgb, var(--paper) 72%, transparent) 38%,
     transparent 68%);
 }
+.wash::after {
+  content: ""; position: absolute; inset: 0;
+  background: color-mix(in srgb, var(--paper) 74%, transparent);
+  opacity: var(--depth, 0);
+}
 @media (max-width: 760px) {
-  .hero-stage::after { background: color-mix(in srgb, var(--paper) 74%, transparent); }
+  .wash { background: color-mix(in srgb, var(--paper) 72%, transparent); }
+  .wash::after { background: color-mix(in srgb, var(--paper) 40%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) { .board { transition: none; } }
+
 /* Soft paper halo so hero text stays crisp over the board */
-.hero .intro, .hero .step, .hero .actions .link {
+.hero .intro, .hero .step, .hero .actions .link,
+main p, main li, main dd, main dt, main h3, main h4 {
   text-shadow: 0 0 2px var(--paper), 0 0 6px var(--paper), 0 0 12px var(--paper);
 }
