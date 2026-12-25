@@ -12,6 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+  <script type="module" src="scene.js"></script>
 </head>
 <body>
   <div class="spotlight" aria-hidden="true"></div>
@@ -29,6 +31,8 @@
   </header>
 
   <main id="top">
+    <div class="hero-stage">
+    <canvas class="board" aria-hidden="true"></canvas>
     <section class="hero wrap">
       <h1 class="name">Anantharaj<br />Shanmugam</h1>
       <div class="hero-body">
@@ -62,6 +66,7 @@
         <a class="link" href="https://www.linkedin.com/in/anantharaj-shanmugam-903143104" target="_blank" rel="noopener">View LinkedIn profile</a>
       </div>
     </section>
+    </div>
 
     <section id="career" class="block wrap">
       <h2>Career</h2>

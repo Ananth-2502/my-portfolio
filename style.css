@@ -442,3 +442,33 @@ main, .foot { position: relative; z-index: 1; }
   .hero .intro { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; }
 }
 .nobr { white-space: nowrap; hyphens: manual; -webkit-hyphens: manual; }
+
+/* ---------- 3D circuit board behind the hero (scene.js) ---------- */
+.hero-stage { position: relative; isolation: isolate; }
+.board {
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: calc(100% + 40px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+.board.ready { opacity: 1; }
+/* Paper wash keeps the intro text readable over the board */
+.hero-stage::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--paper) 88%, transparent) 0%,
+    color-mix(in srgb, var(--paper) 72%, transparent) 38%,
+    transparent 68%);
+}
+@media (max-width: 760px) {
+  .hero-stage::after { background: color-mix(in srgb, var(--paper) 74%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .board { transition: none; } }
+/* Soft paper halo so hero text stays crisp over the board */
+.hero .intro, .hero .step, .hero .actions .link {
+  text-shadow: 0 0 2px var(--paper), 0 0 6px var(--paper), 0 0 12px var(--paper);
+}
